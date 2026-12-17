@@ -1,0 +1,95 @@
+{
+  "username": "motius",
+  "name": "Mogoi",
+  "role": "Software Engineer",
+  "location": "Kenya",
+  "about": [
+    {
+      "message": "Turning ideas into meaningful digital solutions",
+      "when": "NOW"
+    },
+    {
+      "message": "Exploring modern web technologies and AI",
+      "when": "LEARNING"
+    },
+    {
+      "message": "Creating functional, user-friendly experiences",
+      "when": "BUILDING"
+    },
+    {
+      "message": "Building technology for real-world impact",
+      "when": "VISION"
+    }
+  ],
+  "stack": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "Python",
+    "REST APIs",
+    "Firebase",
+    "Supabase",
+    "PostgreSQL",
+    "Google AI Studio",
+    "Gemini API",
+    "GitHub"
+  ],
+  "projects": [
+    {
+      "name": "CampusCart",
+      "url": "https://github.com/motius/CampusCart",
+      "description": "A campus-focused TypeScript web project.",
+      "language": "TypeScript",
+      "tags": ["React", "Express", "Web"]
+    },
+    {
+      "name": "humanizzer",
+      "url": "https://github.com/motius/humanizzer",
+      "description": "An installable AI humanizer and universal file cleaner.",
+      "language": "JavaScript",
+      "tags": ["AI", "Privacy", "Web"]
+    },
+    {
+      "name": "pipo",
+      "url": "https://github.com/motius/pipo",
+      "description": "An AI-assisted workflow daemon with explicit authority controls.",
+      "language": "TypeScript",
+      "tags": ["AI", "Automation", "Workflows"]
+    },
+    {
+      "name": "Muzik",
+      "url": "https://github.com/MuzikGroup/Muzik",
+      "description": "An Android YouTube Music client with synced lyrics and offline listening.",
+      "language": "Kotlin",
+      "tags": ["Android", "Music", "Open source"]
+    }
+  ],
+  "links": {
+    "github": "https://github.com/motius",
+    "linkedin": "https://www.linkedin.com/in/motius-80b136361/",
+    "email": "contactmogoi@gmail.com",
+    "instagram": null
+  },
+  "accent": "red",
+  "palette": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
