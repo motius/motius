@@ -373,7 +373,7 @@
 <rect class="cell" style="--d:1452ms" x="846.53" y="151.42" width="11.97" height="11.97" rx="2.2" fill="#24100F"/>
 <rect class="cell" style="--d:1456ms" x="846.53" y="166.89" width="11.97" height="11.97" rx="2.2" fill="#9A1218"/>
 <text class="mono small" x="930" y="118" font-size="11px">TOTAL CONTRIBUTIONS</text>
-<text class="mono body" x="930" y="145" font-size="21px">440</text>
+<text class="mono body" x="930" y="145" font-size="21px">441</text>
 <text class="mono small" x="930" y="193" font-size="11px">CURRENT STREAK</text>
 <text class="mono body" x="930" y="220" font-size="21px">1 days</text>
 <text class="mono small" x="930" y="268" font-size="11px">LONGEST STREAK</text>
