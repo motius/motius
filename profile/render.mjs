@@ -12,7 +12,7 @@ const fontPath = 'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-l
 const sourceFont = await readFile(fontPath);
 const data = await loadGitHubData();
 const sampleData = data.sample === true;
-const avatar = await readAvatar();
+const headerPortrait = await sharp('profile/avatar-ascii.png').resize(450, 600).png().toBuffer();
 
 await mkdir(`${outputRoot}/dark`, { recursive: true });
 await mkdir(`${outputRoot}/light`, { recursive: true });
@@ -25,8 +25,13 @@ const cardNames = [
 for (const themeName of ['light', 'dark']) {
   const theme = config.palette[themeName];
   const svgMap = await buildCards(themeName, theme);
+  const headerPng = await sharp(Buffer.from(svgMap.header))
+    .composite([{ input: headerPortrait, left: 24, top: 20 }])
+    .png()
+    .toBuffer();
+  await writeFile(`${outputRoot}/${themeName}/header.png`, headerPng);
   for (const [name, svg] of Object.entries(svgMap)) {
-    await writeFile(`${outputRoot}/${themeName}/${name}.svg`, svg);
+    if (name !== 'header') await writeFile(`${outputRoot}/${themeName}/${name}.svg`, svg);
   }
   await writeFile(`profile/preview-${themeName}.html`, previewDocument(themeName, svgMap));
 }
@@ -68,43 +73,10 @@ async function loadGitHubData() {
   };
 }
 
-async function readAvatar() {
-  const meta = await sharp('profile/avatar.jpg').metadata();
-  const width = meta.width ?? 960;
-  const height = meta.height ?? 1280;
-  const size = Math.min(Math.round(width * 0.625), Math.round(height * 0.47));
-  const left = Math.max(0, Math.round((width - size) / 2));
-  const top = Math.max(0, Math.round(height * 0.125));
-  const crop = await sharp('profile/avatar.jpg')
-    .extract({ left, top, width: size, height: size })
-    .resize(40, 40, { fit: 'fill', kernel: 'lanczos3' })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const pixels = [];
-  for (let i = 0; i < 1600; i++) {
-    const k = i * crop.info.channels;
-    const r = crop.data[k];
-    const g = crop.data[k + 1];
-    const b = crop.data[k + 2];
-    const row = Math.floor(i / 40);
-    const col = i % 40;
-    // Keep the original small head-shaped pixel portrait in the banner.
-    const insidePortrait = ((col - 19.5) / 15) ** 2 + ((row - 19.5) / 20) ** 2 <= 1;
-    pixels.push({ r, g, b, y: 0.2126 * r + 0.7152 * g + 0.0722 * b, empty: !insidePortrait });
-  }
-  const faceValues = pixels.filter((pixel) => !pixel.empty).map((pixel) => pixel.y);
-  const min = Math.min(...faceValues);
-  const max = Math.max(...faceValues);
-  return pixels.map((pixel) => ({
-    ...pixel,
-    shade: pixel.empty ? 0 : Math.round((pixel.y - min) / Math.max(1, max - min) * 6)
-  }));
-}
-
 async function buildCards(themeName, theme) {
   const cards = {};
-  cards.header = await card('header', 1280, 420, theme, headerBody(themeName, theme), [config.name, config.role, config.location, config.username, 'PROFILE', 'ENGINEERING', 'SOFTWARE', 'KENYA']);
+  const headerTheme = { ...theme, border: themeName === 'dark' ? '#58A6FF' : '#0969DA' };
+  cards.header = await card('header', 1280, 640, headerTheme, headerBody(theme), [config.name, config.role, config.location, config.username, 'PROFILE', 'ENGINEERING', 'SOFTWARE', 'KENYA']);
   cards.about = await card('about', 1280, 330, theme, aboutBody(theme), ['ABOUT', 'git log --graph', ...config.about.flatMap((item) => [item.when, item.message]), config.username]);
   cards.stack = await card('stack', 1280, 275, theme, stackBody(theme), ['STACK', 'TOOLS', ...config.stack]);
   cards.stats = await card('stats', 630, 390, theme, statsBody(theme), ['STATS', 'LAST 12 MONTHS', 'COMMITS', 'PULL REQUESTS', 'ISSUES', 'STARS', 'REPOS', ...statValues()]);
@@ -133,34 +105,19 @@ async function embedFont(texts) {
   return bytes.toString('base64');
 }
 
-function headerBody(themeName, theme) {
+function headerBody(theme) {
   const accent = theme.squares;
   const pieces = [];
-  pieces.push(text(38, 30, 'MOGOI / PROFILE', 'label'));
-  // The supplied image remains a 40 x 40 seven-shade portrait mosaic in the banner.
-  for (let row = 0; row < 40; row++) {
-    for (let col = 0; col < 40; col++) {
-      const pixel = avatar[row * 40 + col];
-      if (pixel.empty) continue;
-      const shadeIndex = pixel.shade;
-      const shades = themeName === 'dark'
-        ? ['#5A0D12', '#741014', '#8D1117', '#B1141B', '#D4141A', '#F04449', '#FF5A5E']
-        : ['#8E0A10', '#A70C12', '#BF1017', '#D8141A', '#E84B50', '#F08A80', '#F7C6BF'];
-      const x = 38 + col * 8;
-      const y = 55 + row * 8;
-      pieces.push(`<rect class="cell" style="--d:${row * 40 + col}ms" x="${x}" y="${y}" width="6.8" height="6.8" rx="1.8" fill="${shades[shadeIndex]}"/>`);
-    }
-  }
-  pieces.push(text(38, 400, '40 x 40 / PIXEL PORTRAIT', 'small'));
+  pieces.push(text(520, 122, 'MOGOI / PROFILE', 'label'));
   const name = config.name.toUpperCase();
   const patterns = pixelFont();
   const columns = name.length * 6 - 1;
-  const cell = Math.min(18, 680 / (columns * 1.24 - 0.24));
+  const cell = Math.min(18, 690 / (columns * 1.24 - 0.24));
   const gap = Math.max(2, cell * 0.24);
   const step = cell + gap;
   const totalW = columns * step - gap;
-  const left = 520 + Math.max(0, (690 - totalW) / 2);
-  const top = 105;
+  const left = 520 + Math.max(0, (720 - totalW) / 2);
+  const top = 165;
   let order = 0;
   // Random-looking quiet cells beneath the letter shapes form the starting contribution graph.
   for (let r = 0; r < 7; r++) {
@@ -181,10 +138,10 @@ function headerBody(themeName, theme) {
       }
     }
   }
-  pieces.push(text(520, 272, `${config.role.toUpperCase()}  /  ${config.location.toUpperCase()}`, 'body'));
-  pieces.push(text(520, 312, 'Curiosity into code. Ideas into impact.', 'body'));
-  pieces.push(text(520, 365, `GITHUB.COM/${config.username.toUpperCase()}    //    WEB  +  AI  +  INNOVATION`, 'small'));
-  pieces.push(`<rect x="520" y="382" width="${Math.min(210, config.name.length * 28)}" height="3" rx="1.5" fill="${accent[3]}"/>`);
+  pieces.push(text(520, 354, `${config.role.toUpperCase()}  /  ${config.location.toUpperCase()}`, 'body'));
+  pieces.push(text(520, 394, 'Curiosity into code. Ideas into impact.', 'body'));
+  pieces.push(text(520, 445, `GITHUB.COM/${config.username.toUpperCase()}    //    WEB  +  AI  +  INNOVATION`, 'small'));
+  pieces.push(`<rect x="520" y="464" width="${Math.min(210, config.name.length * 28)}" height="3" rx="1.5" fill="${accent[3]}"/>`);
   return pieces.join('\n');
 }
 
@@ -432,11 +389,14 @@ function esc(value) {
 }
 function statValueString() { return statValues().join(' '); }
 function buildReadme() {
-  const picture = (file, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/${file}.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/${file}.svg"><img src="profile/cards/dark/${file}.svg" alt="${esc(alt)}" width="100%"></picture>`;
+  const extension = (file) => file === 'header' ? 'png' : 'svg';
+  const picture = (file, alt) => {
+    const ext = extension(file);
+    return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/${file}.${ext}"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/${file}.${ext}"><img src="profile/cards/dark/${file}.${ext}" alt="${esc(alt)}" width="100%"></picture>`;
+  };
   const linked = (file, alt, href) => `<a href="${esc(href)}">${picture(file, alt)}</a>`;
   const p = [];
-  p.push(`<p align="center"><img src="profile/avatar-ascii.png" alt="Full-length green ASCII-art portrait of ${esc(config.name)}, preserving the original 3:4 framing." width="360"></p>`);
-  p.push(picture('header', `${config.name}, ${config.role} in ${config.location}; 40 by 40 pixel portrait and contribution-square name grid.`));
+  p.push(picture('header', `${config.name}, ${config.role} in ${config.location}; green ASCII portrait beside a red pixel name in a blue boundary.`));
   p.push(picture('about', `About ${config.name}: a git-log-style summary of current interests and goals.`));
   p.push(picture('stack', `Technology stack for ${config.name}, including ${config.stack.slice(0, 8).join(', ')} and more.`));
   p.push('<table><tr><td width="50%">');
@@ -465,7 +425,10 @@ function buildReadme() {
 }
 function previewDocument(themeName, cards) {
   const names = Object.keys(cards);
-  const picture = (name) => `<figure><img src="/profile/cards/${themeName}/${name}.svg" alt="${esc(name)} profile card"><figcaption>${esc(name)}</figcaption></figure>`;
+  const picture = (name) => {
+    const ext = name === 'header' ? 'png' : 'svg';
+    return `<figure><img src="/profile/cards/${themeName}/${name}.${ext}" alt="${esc(name)} profile card"><figcaption>${esc(name)}</figcaption></figure>`;
+  };
   return `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mogoi Profile Cards — ${themeName}</title>
@@ -475,16 +438,17 @@ function previewDocument(themeName, cards) {
   h1{font:700 22px system-ui;margin:0 0 20px}
   figure{margin:0 0 16px}
   img{display:block;width:100%;height:auto;border-radius:12px}
-  .portrait{width:360px;max-width:100%;margin:0 auto 24px}
   figcaption{font:12px ui-monospace,monospace;color:${config.palette[themeName].muted};margin:6px 0 0}
   a{color:${config.palette[themeName].text}}
 </style>
 <main class="wrap"><h1>Mogoi's GitHub profile — ${themeName} theme</h1>
-<figure class="portrait"><img src="/profile/avatar-ascii.png" alt="Full-length green ASCII-art portrait of ${esc(config.name)}"><figcaption>Green ASCII portrait — full 3:4 framing</figcaption></figure>
 ${names.map(picture).join('')}<p><a href="/preview.html">Back to both themes</a></p></main></html>`;
 }
 function previewIndex() {
-  const figure = (themeName, name) => `<figure><img src="/profile/cards/${themeName}/${name}.svg" alt="${esc(themeName)} theme ${esc(name)} profile card"><figcaption>${esc(name)}</figcaption></figure>`;
+  const figure = (themeName, name) => {
+    const ext = name === 'header' ? 'png' : 'svg';
+    return `<figure><img src="/profile/cards/${themeName}/${name}.${ext}" alt="${esc(themeName)} theme ${esc(name)} profile card"><figcaption>${esc(name)}</figcaption></figure>`;
+  };
   const section = (themeName) => `<section class="theme" id="${themeName}"><h2>${themeName.toUpperCase()} MODE</h2>${cardNames.map((name) => figure(themeName, name)).join('')}</section>`;
   return `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -497,11 +461,9 @@ function previewIndex() {
   .wrap{max-width:1320px;padding:24px;margin:auto}.theme{margin:0 0 40px}
   .theme h2{font:700 15px ui-monospace,monospace;margin:0 0 12px;color:#ff8588}
   figure{margin:0 0 14px}img{display:block;width:100%;height:auto;border:1px solid #30363d;border-radius:12px}
-  .portrait{width:360px;max-width:100%;margin:0 auto 28px}.portrait img{width:100%;height:auto}
   figcaption{font:12px ui-monospace,monospace;color:#8b949e;margin:5px 2px 0}
   .note{padding:0 24px 20px;color:#8b949e;text-align:center}
 </style>
 <header class="top"><h1>Mogoi — GitHub README preview</h1><nav><a href="#light">Light</a><a href="#dark">Dark</a><a href="https://github.com/motius/motius" target="_blank" rel="noreferrer">GitHub</a></nav></header>
-<main class="wrap"><figure class="portrait"><img src="/profile/avatar-ascii.png" alt="Full-length green ASCII-art portrait of ${esc(config.name)}"><figcaption>Green ASCII portrait — full 3:4 framing</figcaption></figure>
-${section('light')}${section('dark')}</main><p class="note">Local preview only. Changes have not been pushed to GitHub.</p></html>`;
+<main class="wrap">${section('light')}${section('dark')}</main><p class="note">Local preview only. Changes have not been pushed to GitHub.</p></html>`;
 }

@@ -13,8 +13,7 @@ const server = createServer(async (req, res) => {
     const allowed = pathname === '/preview.html'
       || pathname === '/profile/preview-light.html'
       || pathname === '/profile/preview-dark.html'
-      || pathname === '/profile/avatar-ascii.png'
-      || (pathname.startsWith('/profile/cards/') && pathname.endsWith('.svg'));
+      || (pathname.startsWith('/profile/cards/') && (pathname.endsWith('.svg') || pathname.endsWith('.png')));
     if (!allowed) {
       res.writeHead(404).end('Not found');
       return;
