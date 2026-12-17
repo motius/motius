@@ -371,9 +371,9 @@
 <rect class="cell" style="--d:1444ms" x="846.53" y="120.47" width="11.97" height="11.97" rx="2.2" fill="#E1141A"/>
 <rect class="cell" style="--d:1448ms" x="846.53" y="135.94" width="11.97" height="11.97" rx="2.2" fill="#FF5A5E"/>
 <rect class="cell" style="--d:1452ms" x="846.53" y="151.42" width="11.97" height="11.97" rx="2.2" fill="#24100F"/>
-<rect class="cell" style="--d:1456ms" x="846.53" y="166.89" width="11.97" height="11.97" rx="2.2" fill="#5A0D12"/>
+<rect class="cell" style="--d:1456ms" x="846.53" y="166.89" width="11.97" height="11.97" rx="2.2" fill="#9A1218"/>
 <text class="mono small" x="930" y="118" font-size="11px">TOTAL CONTRIBUTIONS</text>
-<text class="mono body" x="930" y="145" font-size="21px">438</text>
+<text class="mono body" x="930" y="145" font-size="21px">439</text>
 <text class="mono small" x="930" y="193" font-size="11px">CURRENT STREAK</text>
 <text class="mono body" x="930" y="220" font-size="21px">1 days</text>
 <text class="mono small" x="930" y="268" font-size="11px">LONGEST STREAK</text>
