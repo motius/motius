@@ -1,6 +1,6 @@
-<p align="center"><img src="profile/avatar.jpg" alt="Full, uncropped portrait of Mogoi" width="360"></p>
+<p align="center"><img src="profile/avatar-ascii.png" alt="Full-length green ASCII-art portrait of Mogoi, preserving the original 3:4 framing." width="360"></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/header.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/header.svg"><img src="profile/cards/dark/header.svg" alt="Mogoi, Software Engineer in Kenya; animated profile identity banner." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/header.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/header.svg"><img src="profile/cards/dark/header.svg" alt="Mogoi, Software Engineer in Kenya; 40 by 40 pixel portrait and contribution-square name grid." width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/about.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/about.svg"><img src="profile/cards/dark/about.svg" alt="About Mogoi: a git-log-style summary of current interests and goals." width="100%"></picture>
 
