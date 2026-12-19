@@ -84,7 +84,7 @@
 <rect class="cell" style="--d:924ms" x="156" y="208" width="15" height="15" rx="3" fill="#3178c6"/>
 <rect class="cell" style="--d:936ms" x="174" y="208" width="15" height="15" rx="3" fill="#3178c6"/>
 <rect class="cell" style="--d:948ms" x="192" y="208" width="15" height="15" rx="3" fill="#3178c6"/>
-<rect class="cell" style="--d:960ms" x="30" y="226" width="15" height="15" rx="3" fill="#3178c6"/>
+<rect class="cell" style="--d:960ms" x="30" y="226" width="15" height="15" rx="3" fill="#00ADD8"/>
 <rect class="cell" style="--d:972ms" x="48" y="226" width="15" height="15" rx="3" fill="#00ADD8"/>
 <rect class="cell" style="--d:984ms" x="66" y="226" width="15" height="15" rx="3" fill="#00ADD8"/>
 <rect class="cell" style="--d:996ms" x="84" y="226" width="15" height="15" rx="3" fill="#00ADD8"/>
@@ -98,10 +98,10 @@
 <rect class="cell" style="--d:1092ms" x="48" y="244" width="15" height="15" rx="3" fill="#00ADD8"/>
 <rect class="cell" style="--d:1104ms" x="66" y="244" width="15" height="15" rx="3" fill="#00ADD8"/>
 <rect class="cell" style="--d:1116ms" x="84" y="244" width="15" height="15" rx="3" fill="#00ADD8"/>
-<rect class="cell" style="--d:1128ms" x="102" y="244" width="15" height="15" rx="3" fill="#00ADD8"/>
+<rect class="cell" style="--d:1128ms" x="102" y="244" width="15" height="15" rx="3" fill="#663399"/>
 <rect class="cell" style="--d:1140ms" x="120" y="244" width="15" height="15" rx="3" fill="#663399"/>
 <rect class="cell" style="--d:1152ms" x="138" y="244" width="15" height="15" rx="3" fill="#663399"/>
-<rect class="cell" style="--d:1164ms" x="156" y="244" width="15" height="15" rx="3" fill="#663399"/>
+<rect class="cell" style="--d:1164ms" x="156" y="244" width="15" height="15" rx="3" fill="#f1e05a"/>
 <rect class="cell" style="--d:1176ms" x="174" y="244" width="15" height="15" rx="3" fill="#f1e05a"/>
 <rect class="cell" style="--d:1188ms" x="192" y="244" width="15" height="15" rx="3" fill="#89e051"/>
 <rect x="220" y="100" width="13" height="13" rx="3" fill="#3178c6"/>

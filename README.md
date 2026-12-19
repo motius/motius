@@ -34,10 +34,6 @@
 
 </tr></table>
 
-### New companion project
-
-[`pipo-workflow-kit`](https://github.com/motius/pipo-workflow-kit) is a small, public companion for Pipo: approval-first workflow recipes plus a dependency-free safety validator.
-
 <table><tr>
 
 <td width="33%"><a href="https://github.com/motius"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/link-github.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/link-github.svg"><img src="profile/cards/dark/link-github.svg" alt="GitHub: SOURCE + PROJECTS" width="100%"></picture></a></td>
