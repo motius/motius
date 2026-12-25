@@ -4,7 +4,7 @@
 <rect class="card" x="0.75" y="0.75" width="628.5" height="388.5" rx="16"/>
 <text class="mono title" x="26" y="34">STATS</text>
 <text class="mono small" x="26" y="57">LAST 12 MONTHS</text>
-<text class="mono body" x="34" y="92" fill="#FBF3EC" font-size="17px">445</text>
+<text class="mono body" x="34" y="92" fill="#FBF3EC" font-size="17px">446</text>
 <rect class="cell" style="--d:0ms" x="34" y="306" width="72" height="9" rx="2" fill="#24100F"/>
 <rect class="cell" style="--d:45ms" x="34" y="294" width="72" height="9" rx="2" fill="#24100F"/>
 <rect class="cell" style="--d:90ms" x="34" y="282" width="72" height="9" rx="2" fill="#24100F"/>
